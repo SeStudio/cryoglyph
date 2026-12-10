@@ -9,7 +9,8 @@ struct VertexInput {
 }
 
 struct VertexOutput {
-    @invariant @builtin(position) position: vec4<f32>,
+    // Some AMD OpenGL drivers reject an invariant gl_FragCoord in the fragment shader.
+    @builtin(position) position: vec4<f32>,
     @location(0) color: vec4<f32>,
     @location(1) uv: vec2<f32>,
     @location(2) @interpolate(flat) content_type: u32,
